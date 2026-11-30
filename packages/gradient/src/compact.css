@@ -1307,7 +1307,9 @@
     background: var(--gc-desk);
   }
 
+  /* Sticky makes the rail a stacking layer; lifted, a menu opened from it floats over the panel. */
   [data-density='compact'] .g-shell.is-layered .g-rail {
+    z-index: 40;
     top: var(--gc-layer-gap);
     height: calc(100vh - 2 * var(--gc-layer-gap));
     padding: 6px 0 4px;
