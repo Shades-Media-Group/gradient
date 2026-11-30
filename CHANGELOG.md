@@ -4,6 +4,12 @@ Every notable change to Gradient and the `shades-gradient` package. The format f
 
 ## [Unreleased]
 
+## [0.20.0] - 2026-11-30
+
+### Added
+
+- Warm layers, a rail that widens and pins, pill buttons, round disclosures (compact)
+
 ## [0.19.1] - 2026-11-30
 
 ### Fixed
