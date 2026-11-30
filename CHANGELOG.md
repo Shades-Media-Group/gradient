@@ -4,6 +4,12 @@ Every notable change to Gradient and the `shades-gradient` package. The format f
 
 ## [Unreleased]
 
+## [0.19.1] - 2026-11-30
+
+### Fixed
+
+- A menu opened from the layered rail floats over the panel (compact)
+
 ## [0.19.0] - 2026-11-30
 
 ### Added
