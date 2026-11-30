@@ -97,6 +97,17 @@ An icon rail for the product's areas, a navigation panel for the current area, a
 
 `.g-nav__count` is red: something waits for the user. `.g-nav__num` is a plain count. The page head sticks to the top; `__bar` takes its own line under the title.
 
+### Layers
+
+Add `is-layered` to `.g-shell` and the frame splits into layers: the rail on a grey desk (`--gc-desk`), the navigation panel a step lighter (`--gc-desk-panel`) with a 14 px radius, and the page on a white sheet (`--gc-sheet`). The selected rail tile and nav item are raised (`--gc-raised`, `--gc-shadow-raised`); menus, the rail flyout and popovers float (`--gc-shadow-float`). Under 900 px the layers close up and the panel is a drawer again.
+
+- `.g-rail__dot`: the rail's red unread dot.
+- `.g-rail__tip`: the name beside a hovered rail icon, shown at once; `.g-railfly` with `.g-railfly__head` and `.g-nav__item` rows: the area's pages and counts when the pointer rests. Both are `position: fixed`, placed by script.
+- `.g-nav__num.is-waiting`: a count that waits for this person, ink and bold instead of grey.
+- In a menu: `.g-menu__person` (name and email at the top), `.g-menu__value` (the current value on the right), `.g-menu__chev` (opens a submenu, another `.g-menu` placed beside the item, its item marked `aria-expanded`).
+- `.g-stattabs` with `.g-stattab` (`<b>` number, then the label; `aria-selected` or `aria-current` draws the ink underline): the number row under the title.
+- `.g-filters` with `.g-filter` (`<strong>` field, then the value), `.g-filter--add`, `.g-filters__join` ("and") and `.g-filters__meta` ("Updated 2 min ago"): filters as a sentence.
+
 ### Layout and cards
 
 Twelve columns. `.g-span-4` becomes half width under 1280 px and full width under 760 px; `.g-span-8` is full width under 1280 px.
@@ -248,5 +259,6 @@ Compact keeps the [lessons](../lessons.md) except for these:
 - **Tracked capitals, in two places.** Uppercase, tracked group labels are allowed in navigation (`.g-nav__group`, `.g-palette__group`) and attribute panels (`.g-attr__title`). Nowhere else: never above a heading.
 - **Icons on navigation rows.** Rail buttons, navigation items and palette items carry an icon. Table rows, cards and figures don't.
 - **Hairlines, no shadows.** Cards, figures and panes are separated by 1 px lines. Only floating things cast a shadow: menus, the palette, the drawer.
-- **Black for actions, red for the one.** Buttons are black by default and outlined with `g-btn--ghost`. Red is for the one primary action on the screen, alerts (`.g-nav__count`, `.is-danger`, `.is-bad`) and nothing else.
+- **Black for actions, red for alerts.** Buttons are black by default and outlined with `g-btn--ghost`; the primary button (`g-btn--primary`) is ink, white in dark. Red is for alerts (`.g-nav__count`, `.g-rail__dot`, `.is-danger`, `.is-bad`, `.g-status--bad`) and nothing else.
+- **Quiet colour.** Identity is grey (`.g-initials`, `.g-initials--round`), never a colour per company or person. Status is a word with a dot (`.g-status`, `--good`, `--wait`, `--bad`). A chart uses one hue; colour is only in deltas.
 - **13 px text, 28 px controls.** 12.5 px inside controls and tables, 11 to 12 px for meta, 16 px for the page title, 22 px for figures.
