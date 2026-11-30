@@ -1262,10 +1262,14 @@
      fill. Menus, the rail flyout and popovers float with the largest shadow. */
 
   [data-density='compact'] {
-    --gc-desk: var(--g-ink-100);
-    --gc-desk-panel: var(--g-ink-50);
+    /* Warm paper greys, never a cold grey: the desk a step darker than the panel. */
+    --gc-desk: #ebe9e4;
+    --gc-desk-panel: #f6f5f1;
     --gc-sheet: #ffffff;
     --gc-raised: #ffffff;
+    --gc-layer-line: rgb(31 27 20 / 0.14);
+    --gc-soft: rgb(31 27 20 / 0.055);
+    --gc-soft-hover: rgb(31 27 20 / 0.1);
     --gc-layer-gap: 8px;
     --gc-layer-radius: 14px;
     --gc-shadow-sheet: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.04);
@@ -1278,6 +1282,9 @@
     :root:not([data-theme='light']) [data-density='compact'] {
       --gc-desk: #0e0e10;
       --gc-desk-panel: #151518;
+      --gc-layer-line: rgb(255 255 255 / 0.14);
+      --gc-soft: rgb(255 255 255 / 0.07);
+      --gc-soft-hover: rgb(255 255 255 / 0.12);
       --gc-sheet: #1b1b1f;
       --gc-raised: #26262b;
       --gc-shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.05);
@@ -1290,6 +1297,9 @@
   [data-theme='dark'] [data-density='compact'] {
     --gc-desk: #0e0e10;
     --gc-desk-panel: #151518;
+    --gc-layer-line: rgb(255 255 255 / 0.14);
+    --gc-soft: rgb(255 255 255 / 0.07);
+    --gc-soft-hover: rgb(255 255 255 / 0.12);
     --gc-sheet: #1b1b1f;
     --gc-raised: #26262b;
     --gc-shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.05);
@@ -1298,7 +1308,8 @@
   }
 
   [data-density='compact'] .g-shell.is-layered {
-    --gc-rail-w: 60px;
+    --gc-rail-w: 48px;
+    --gc-rail-open-w: 212px;
     --gc-nav-w: 248px;
     --gc-bg: var(--gc-sheet);
     --gc-card: var(--gc-sheet);
@@ -1307,21 +1318,124 @@
     background: var(--gc-desk);
   }
 
+  /* Pinned open: the rail keeps its names and takes its full width in the layout. */
+  [data-density='compact'] .g-shell.is-layered.is-rail-pinned {
+    --gc-rail-w: var(--gc-rail-open-w);
+  }
+
   /* Sticky makes the rail a stacking layer; lifted, a menu opened from it floats over the panel. */
   [data-density='compact'] .g-shell.is-layered .g-rail {
     z-index: 40;
     top: var(--gc-layer-gap);
+    align-items: stretch;
+    gap: 2px;
+    width: var(--gc-rail-w);
     height: calc(100vh - 2 * var(--gc-layer-gap));
-    padding: 6px 0 4px;
+    padding: 4px 7px;
     border-right: 0;
-    background: transparent;
+    border-radius: 0 var(--gc-layer-radius) var(--gc-layer-radius) 0;
+    background: var(--gc-desk);
+    transition: width var(--g-dur-snap) var(--g-ease-snap), box-shadow var(--g-dur-snap);
+  }
+
+  /* After a pause over the icons the rail widens over the panel and names every item. */
+  [data-density='compact'] .g-shell.is-layered .g-rail.is-expanded {
+    width: var(--gc-rail-open-w);
+  }
+
+  [data-density='compact'] .g-shell.is-layered:not(.is-rail-pinned) .g-rail.is-expanded {
+    box-shadow: var(--gc-shadow-float);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__logo {
+    width: 34px;
+    margin: 0 0 8px;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__head .g-rail__logo {
+    margin: 0;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__pin {
+    display: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--gc-text-2);
+    cursor: pointer;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail.is-expanded .g-rail__pin {
+    display: grid;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__pin:hover,
+  [data-density='compact'] .g-shell.is-layered .g-rail__pin[aria-pressed='true'] {
+    background: rgb(0 0 0 / 0.05);
+    color: var(--gc-ink);
   }
 
   [data-density='compact'] .g-shell.is-layered .g-rail__btn {
     position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__btn > svg {
+    flex: none;
+  }
+
+  /* The item's name: hidden while the rail is narrow, shown when it widens. */
+  [data-density='compact'] .g-rail__label {
+    display: none;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [data-density='compact'] .g-rail.is-expanded .g-rail__label {
+    display: block;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__btn[draggable='true'] {
+    cursor: pointer;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__btn.is-dragging {
+    opacity: 0.4;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-rail__btn.is-drop-target {
+    box-shadow: inset 0 2px 0 var(--gc-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-density='compact'] .g-shell.is-layered .g-rail {
+      transition: none;
+    }
   }
 
   [data-density='compact'] .g-shell.is-layered .g-rail__btn:hover {
@@ -1352,8 +1466,95 @@
   }
 
   [data-density='compact'] .g-shell.is-layered .g-navpanel__title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--gc-ink);
+  }
+
+  /* Rail and panel icons in ink, not grey: they read as controls at rest. */
+  [data-density='compact'] .g-shell.is-layered .g-rail__btn {
+    color: var(--gc-ink);
+  }
+
+  /* A panel head's action is a round button with a hairline, visible before any hover. */
+  [data-density='compact'] .g-shell.is-layered .g-navpanel__icon {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--gc-layer-line);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gc-ink);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-navpanel__icon:hover {
+    background: var(--gc-raised);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-navpanel__icon > svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Buttons in a layered tool are pills. One ink primary per view; every other button is a soft
+     warm-grey pill with ink text, so a row of actions never reads as a row of black blocks. */
+  [data-density='compact'] .g-shell.is-layered .g-btn {
+    --g-btn-px: 14px;
+    border-radius: var(--g-radius-pill);
+    font-weight: 500;
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-btn:not(.g-btn--primary, .g-btn--ghost, .g-btn--danger) {
+    background: var(--gc-soft);
+    color: var(--gc-ink);
+  }
+
+  [data-density='compact']
+    .g-shell.is-layered
+    .g-btn:not(.g-btn--primary, .g-btn--ghost, .g-btn--danger):hover {
+    background: var(--gc-soft-hover);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-btn--ghost {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--gc-layer-line);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-pagehead .g-segmented {
+    border-radius: var(--g-radius-pill);
+  }
+
+  [data-density='compact'] .g-shell.is-layered .g-pagehead .g-segmented > button {
+    border-radius: var(--g-radius-pill);
+  }
+
+  /* A group that opens and closes: its chevron sits in a small round button, so the head reads
+     as a control at rest, not only on hover. */
+  [data-density='compact'] .g-disclosure {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: auto;
+    border: 1px solid var(--gc-layer-line, var(--gc-line));
+    border-radius: 50%;
+    color: var(--gc-ink);
+    transition: transform var(--g-dur-snap) var(--g-ease-snap), background var(--g-dur-snap);
+  }
+
+  [data-density='compact'] [aria-expanded='true'] > .g-disclosure {
+    transform: rotate(180deg);
+  }
+
+  [data-density='compact'] :hover > .g-disclosure {
+    background: var(--gc-raised, var(--gc-card));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-density='compact'] .g-disclosure {
+      transition: none;
+    }
   }
 
   [data-density='compact'] .g-shell.is-layered .g-navpanel__foot {
@@ -1365,6 +1566,7 @@
   }
 
   [data-density='compact'] .g-shell.is-layered .g-nav__item {
+    color: var(--gc-ink);
     min-height: 32px;
     border-radius: 9px;
   }
