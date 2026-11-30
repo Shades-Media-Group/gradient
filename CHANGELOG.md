@@ -4,6 +4,12 @@ Every notable change to Gradient and the `shades-gradient` package. The format f
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-11-30
+
+### Added
+
+- Layered shell, rail flyout, stat tabs, filter sentence and quiet status (compact)
+
 ## [0.18.0] - 2026-11-26
 
 ### Added
