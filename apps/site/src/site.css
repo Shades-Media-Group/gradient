@@ -308,6 +308,7 @@ body {
 
 .nav-sheet .nav-sheet-cta {
   width: 100%;
+  --g-btn-px-icon: var(--g-btn-px);
   color: var(--g-on-accent);
 }
 
@@ -3078,6 +3079,7 @@ body {
 
   .cta .g-btn {
     width: 100%;
+    --g-btn-px-icon: var(--g-btn-px);
   }
 
   .page-head h1 {
@@ -3708,6 +3710,7 @@ body {
 
   .about-actions .g-btn {
     width: 100%;
+    --g-btn-px-icon: var(--g-btn-px);
   }
 }
 

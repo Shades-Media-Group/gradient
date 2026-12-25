@@ -4,6 +4,10 @@ Every notable change to Gradient and the `shades-gradient` package. The format f
 
 ## [Unreleased]
 
+### Changed
+
+- A button with an icon marked `data-lead` or `data-trail` sits closer to the round end on that side (pill buttons only; block, sign-in and square compact buttons stay symmetric)
+
 ## [0.20.0] - 2026-11-30
 
 ### Added

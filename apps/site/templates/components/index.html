@@ -41,7 +41,7 @@
         <div class="doc-body">
           <div class="demo">
             <div class="demo-row">
-              <button class="g-btn g-btn--primary" type="button">{{components.buttons.primary}}{{@icon:arrowRight}}</button>
+              <button class="g-btn g-btn--primary" type="button">{{components.buttons.primary}}{{@icon:arrowRight:trail}}</button>
               <button class="g-btn" type="button">{{components.buttons.secondary}}</button>
               <button class="g-btn g-btn--inverse" type="button">{{components.buttons.inverse}}</button>
               <button class="g-btn g-btn--ghost" type="button">{{components.buttons.ghost}}</button>
@@ -61,6 +61,7 @@
             </div>
           </div>
           <pre class="g-code"><code>&lt;button class="g-btn g-btn--primary"&gt;Send brief &lt;svg data-trail …/&gt;&lt;/button&gt;
+&lt;button class="g-btn"&gt;&lt;svg data-lead …/&gt; Email us&lt;/button&gt;
 &lt;button class="g-btn"&gt;Secondary&lt;/button&gt;
 &lt;button class="g-btn g-btn--primary" aria-busy="true"&gt;
   Save &lt;span class="g-loader"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
@@ -69,6 +70,7 @@
             <li>{{components.buttons.rule1}}</li>
             <li>{{components.buttons.rule2}}</li>
             <li>{{components.buttons.rule3}}</li>
+            <li>{{components.buttons.rule4}}</li>
           </ol>
           <h3 class="doc-sub">{{components.buttons.statesTitle}}</h3>
           <ul class="states">

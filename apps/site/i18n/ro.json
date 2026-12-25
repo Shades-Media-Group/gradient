@@ -618,6 +618,7 @@
       "rule1": "Numește acțiunea cu un verb: Trimite, Salvează, Începe. Niciodată OK sau Confirmă.",
       "rule2": "Cât timp se lucrează, eticheta își păstrează lățimea, iar cele trei bare îi iau locul.",
       "rule3": "Un buton doar cu iconiță are întotdeauna aria-label.",
+      "rule4": "Marcați pictograma dinaintea textului cu <code>data-lead</code>, iar pe cea de după cu <code>data-trail</code>: partea respectivă stă mai aproape de capătul rotund.",
       "statesTitle": "Stări",
       "stateDefault": "Implicit",
       "stateHover": "Hover",

@@ -618,6 +618,7 @@
       "rule1": "用动词标注操作：发送、保存、开始。绝不用“确定”或“提交”。",
       "rule2": "处理中时，按钮宽度保持不变，由三根竖条替代文字。",
       "rule3": "纯图标按钮一定要有 aria-label。",
+      "rule4": "标签前的图标用 <code>data-lead</code> 标记，标签后的用 <code>data-trail</code>：该侧会更靠近圆角端。",
       "statesTitle": "状态",
       "stateDefault": "默认",
       "stateHover": "悬停",

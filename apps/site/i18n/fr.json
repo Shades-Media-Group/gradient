@@ -618,6 +618,7 @@
       "rule1": "Nommez l'action par un verbe : Envoyer, Enregistrer, Commencer. Jamais OK ni Valider.",
       "rule2": "Pendant le chargement, le libellé garde sa largeur et les trois barres prennent sa place.",
       "rule3": "Un bouton composé d'une seule icône a toujours un aria-label.",
+      "rule4": "Marquez une icône avant le libellé avec <code>data-lead</code> et une icône après avec <code>data-trail</code> : ce côté se rapproche du bord arrondi.",
       "statesTitle": "États",
       "stateDefault": "Par défaut",
       "stateHover": "Survol",

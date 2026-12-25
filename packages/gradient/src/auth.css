@@ -228,6 +228,7 @@
 
 .g-auth-form .g-btn {
   --g-btn-h: 48px;
+  --g-btn-px-icon: var(--g-btn-px); /* full width, centred: stays symmetric */
   width: 100%;
   margin-top: 6px;
   font-size: 1rem;

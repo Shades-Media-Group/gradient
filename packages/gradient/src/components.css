@@ -56,6 +56,23 @@
     height: 1.25em;
   }
 
+  /* Mark an end icon with data-lead or data-trail (CSS cannot see bare text). The curve costs
+     text room but not an icon, so that side sits halfway between the text padding and concentric,
+     (height - icon) / 2. A block button's content is centred, so it stays symmetric. */
+  .g-btn:not(.g-btn--block):has(> [data-lead]) {
+    padding-inline-start: var(
+      --g-btn-px-icon,
+      calc((var(--g-btn-px) + (var(--g-btn-h) - 1.25em) / 2) / 2)
+    );
+  }
+
+  .g-btn:not(.g-btn--block):has(> [data-trail]) {
+    padding-inline-end: var(
+      --g-btn-px-icon,
+      calc((var(--g-btn-px) + (var(--g-btn-h) - 1.25em) / 2) / 2)
+    );
+  }
+
   /* A trailing arrow leans toward where the button goes. */
   .g-btn > [data-trail] {
     transition: transform var(--g-dur-snap) var(--g-ease-move);

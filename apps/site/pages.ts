@@ -462,7 +462,11 @@ function render(locale: Locale, page: Page): string {
     version: () => version,
     head: () => head(locale, page, t, dict),
     to,
-    icon: (name) => icon(name),
+    icon: (arg) => {
+      // {{@icon:arrowRight:trail}} marks a button's end icon (data-lead or data-trail).
+      const [name = '', side] = arg.split(':')
+      return icon(name, side ? ` data-${side}` : '')
+    },
     family: (name) => inline(`spectra/${name}.svg`, `spectra spectra--${name}`),
     mark: () => inline('shades-mark.svg', 'g-mark'),
     // A spot illustration, inlined so its --g-ill-* colours follow the theme.
@@ -488,7 +492,7 @@ function render(locale: Locale, page: Page): string {
         <summary aria-label="${html(t('nav.menu'))}"><span class="burger" aria-hidden="true"><i></i><i></i></span></summary>
         <div class="nav-sheet">
           <nav aria-label="${html(t('nav.label'))}">${sheetLinks}</nav>
-          <a class="g-btn g-btn--primary g-btn--lg nav-sheet-cta" href="${base}#install" style="--i: ${NAV.length}">${t('nav.cta')}${icon('arrowRight')}</a>
+          <a class="g-btn g-btn--primary g-btn--lg nav-sheet-cta" href="${base}#install" style="--i: ${NAV.length}">${t('nav.cta')}${icon('arrowRight', ' data-trail')}</a>
           <p class="nav-sheet-credit" style="--i: ${NAV.length + 1}">${t('footer.credit')}</p>
         </div>
       </details>
@@ -577,7 +581,7 @@ function render(locale: Locale, page: Page): string {
   return keepTogether(
     template
       .replace(
-        /\{\{(@?)([\w.]+)(?::([\w-]+))?\}\}/g,
+        /\{\{(@?)([\w.]+)(?::([\w:-]+))?\}\}/g,
         (_, special: string, key: string, arg = '') => {
           if (!special) return html(t(key))
           const run = specials[key]

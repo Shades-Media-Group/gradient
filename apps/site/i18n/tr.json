@@ -618,6 +618,7 @@
       "rule1": "Eylemi bir fiille adlandır: Gönder, Kaydet, Başla. Asla Tamam ya da Onayla değil.",
       "rule2": "Meşgulken etiket genişliğini korur ve yerini üç çubuk alır.",
       "rule3": "Yalnızca ikondan oluşan bir butonun her zaman bir aria-label'ı olur.",
+      "rule4": "Etiketten önceki simgeyi <code>data-lead</code>, sonrakini <code>data-trail</code> ile işaretleyin: o taraf yuvarlak uca daha yakın durur.",
       "statesTitle": "Durumlar",
       "stateDefault": "Varsayılan",
       "stateHover": "Üzerine gelme",

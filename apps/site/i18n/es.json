@@ -618,6 +618,7 @@
       "rule1": "Nombra la acción con un verbo: Enviar, Guardar, Empezar. Nunca Aceptar ni OK.",
       "rule2": "Mientras está ocupado, la etiqueta conserva su ancho y las tres barras ocupan su lugar.",
       "rule3": "Un botón solo con icono siempre lleva aria-label.",
+      "rule4": "Marca el icono anterior al texto con <code>data-lead</code> y el posterior con <code>data-trail</code>: ese lado queda más cerca del extremo redondeado.",
       "statesTitle": "Estados",
       "stateDefault": "Predeterminado",
       "stateHover": "Hover",

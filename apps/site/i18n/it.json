@@ -618,6 +618,7 @@
       "rule1": "Dai all'azione un verbo: Invia, Salva, Inizia. Mai OK o Conferma.",
       "rule2": "Durante l'attesa l'etichetta mantiene la sua larghezza e le tre barre ne prendono il posto.",
       "rule3": "Un pulsante con sola icona ha sempre un aria-label.",
+      "rule4": "Segna l’icona prima dell’etichetta con <code>data-lead</code> e quella dopo con <code>data-trail</code>: quel lato resta più vicino all’estremità arrotondata.",
       "statesTitle": "Stati",
       "stateDefault": "Predefinito",
       "stateHover": "Hover",

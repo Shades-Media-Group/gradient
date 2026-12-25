@@ -388,6 +388,7 @@
   [data-density='compact'] .g-btn {
     --g-btn-h: var(--gc-control);
     --g-btn-px: 12px;
+    --g-btn-px-icon: var(--g-btn-px); /* square corners: nothing to correct */
     border-radius: var(--gc-radius-control);
     background: var(--gc-ink);
     box-shadow: none;
@@ -1500,6 +1501,7 @@
      warm-grey pill with ink text, so a row of actions never reads as a row of black blocks. */
   [data-density='compact'] .g-shell.is-layered .g-btn {
     --g-btn-px: 14px;
+    --g-btn-px-icon: initial; /* a pill again */
     border-radius: var(--g-radius-pill);
     font-weight: 500;
   }

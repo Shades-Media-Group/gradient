@@ -618,6 +618,7 @@
       "rule1": "Label the action with a verb: Send, Save, Start. Never OK or Submit.",
       "rule2": "While busy, the label keeps its width and the three bars take its place.",
       "rule3": "An icon-only button always has an aria-label.",
+      "rule4": "Mark an icon before the label <code>data-lead</code> and one after it <code>data-trail</code>: that side sits closer to the round end.",
       "statesTitle": "States",
       "stateDefault": "Default",
       "stateHover": "Hover",
