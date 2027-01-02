@@ -223,6 +223,8 @@ function chapters(): Chapter[] {
 /** The version button in the bar and its list, filled once per build. */
 let VERSION_UI = { button: '', dialog: '' }
 const when = (iso: string) => iso.replace('T', ' ').replace(/([+-]\d\d:\d\d|Z)$/, '')
+/** A piece the Owner sent has no page to link to; show its name alone. */
+const sourceName = (s: { name: string; url: string }) => (s.url ? `<a href="${escape(s.url)}">${escape(s.name)}</a>` : escape(s.name))
 
 const page = (o: {
   title: string
@@ -363,7 +365,7 @@ function libraryGallery(entries: Entry[]) {
         <div class="rb-piece-text">
           <ul class="rb-tags">${tags}</ul>
           <h2><a href="/rulebook/inspiration/${e.id}/">${escape(e.title)}</a></h2>
-          <p class="rb-piece-source">${icon('link')}<a href="${escape(e.source.url)}">${escape(e.source.name)}</a> · ${escape(e.source.kind)} · added <time datetime="${escape(e.added ?? '')}">${escape(e.added ? when(e.added) : e.source.seen)}</time></p>
+          <p class="rb-piece-source">${icon('link')}${sourceName(e.source)} · ${escape(e.source.kind)} · added <time datetime="${escape(e.added ?? '')}">${escape(e.added ? when(e.added) : e.source.seen)}</time></p>
           ${tiers(`<p class="rb-piece-summary">${escape(e.summary)}</p>`.replace('<p class="rb-piece-summary">', '<p>')).replace('<p>', '<p class="rb-piece-summary">')}
           <div class="rb-takes">
             <div class="rb-take rb-take--why"><p class="rb-take-label">${icon('sparkle')}Why it works</p>${tiers(`<p>${escape(e.why)}</p>`)}</div>
@@ -390,7 +392,7 @@ function libraryGallery(entries: Entry[]) {
 /** One piece: its images, what it is, why it works, what to borrow and leave, its colours. */
 function libraryEntryMain(e: Entry) {
   const rows = [
-    ['Source', `<a href="${escape(e.source.url)}">${escape(e.source.name)}</a>, ${escape(e.source.kind)}, seen ${escape(e.source.seen)}`],
+    ['Source', `${sourceName(e.source)}, ${escape(e.source.kind)}, seen ${escape(e.source.seen)}`],
     ['Format', escape(label(e.format))],
     ['Industry', escape(label(e.industry))],
     ['Ideas', e.ideas.map((i) => escape(label(i))).join(', ')],
