@@ -113,12 +113,12 @@ const matches = (piece: HTMLElement, skip?: string) => {
   }
   return true
 }
-// Pages: 12 pieces with notes or 24 images at a time; hidden pieces load nothing.
+// Pages: 24 pieces with notes or 48 images at a time; hidden pieces load nothing.
 const pager = document.querySelector<HTMLElement>('.rb-pages')
 let page = Math.max(1, Number(new URLSearchParams(location.search).get('page')) || 1)
 const perPage = () => {
   const list = document.querySelector<HTMLElement>('.rb-pieces')
-  return Number(list?.dataset.perPage) || (list?.classList.contains('is-grid') ? 24 : 12)
+  return Number(list?.dataset.perPage) || (list?.classList.contains('is-grid') ? 48 : 24)
 }
 function paginate(found: HTMLElement[]) {
   const pages = Math.max(1, Math.ceil(found.length / perPage()))
